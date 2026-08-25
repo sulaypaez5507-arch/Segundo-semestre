@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .celda{
+            border: 1px solid rgb(255, 0, 0);
+            color: rgb(235, 7, 7);
+            min-width: 50px;
+            height: 50px;
+            display: inline-block;
+            text-align: center;
+            font-size: 25px;;
+        }
+    </style>
+</head>
+<body>
+    <label for="entrada" style="color: red;">Numero: </label><input type="text" id="entrada" style="background-color: rgb(224, 34, 34);" >
+    <button onclick="push()">Push</button>
+    <div id="divArray"></div>
+    <label for="salida" style="color: rgb(218, 103, 9);" >Numero: </label><input type="text" id="salida" style="background-color: rgb(218, 103, 9);" readonly>
+    <button onclick="pop()">Pop </button><div>
+    <label for="in" style="color: rgb(241, 219, 18);">Numero: </label><input type="text" id="inicio" style="background-color: rgb(241, 219, 18);" readonly>
+    <button onclick="shift()">Shift </button><div>
+    <label for="en" style="color: greenyellow;">Numero: </label><input type="text" id="porde" style="background-color: greenyellow;" readonly>
+    <button onclick="unshift()">UnShift </button><div>
+    <label for="re" style="color: blue;">Numero: </label><input type="text" id="revers" style="background-color: blue;" readonly>
+    <button onclick="reverse()">Reverse </button><div>
+    <label for="nu" style="color: rgb(188, 24, 253);">Numero: </label><input type="text" id="enp" style="background-color: rgb(188, 24, 253);" readonly>
+    <button onclick="slice()">Slice </button><div>
+    <label for="no" style="color: rgb(62, 178, 255);">Numero: </label><input type="text" id="pen" style="background-color: rgb(121, 201, 255);" readonly>
+    <button onclick="sort()">Sort </button><div>
+    <sapan class="border: 1px solid black;"><label for="cant">Cantidad del elemento</label><input type="number" id="cant"></sapan>
+    <sapan class="max"><label for="cop">Valor maximo</label><input type="number" id="max"><button onclick="generar()">Generar</button></sapan>
+    
+    <script>
+        let arreglo=[];
+        function showarray(arregloMostrar,div){
+            let contenedor= document.getElementById(div);
+            contenedor.innerHTML="";
+            let s="";
+            for(let i=0; i<arregloMostrar.length;i++){        
+                s+='<div class= "celda">';
+                s+=arregloMostrar[i];
+                s+="</div>";
+            }
+            contenedor.innerHTML= s;
+        }
+        function push(){
+            arreglo.push(document.getElementById("entrada").value);
+            showarray(arreglo,"divArray");
+        }
+        function pop(){
+            if(arreglo.length>0){
+                document.getElementById("salida").value=arreglo.pop();
+            }
+            showarray(arreglo, "divArray");
+        }
+        function shift(){
+            (document.getElementById("inicio").value=arreglo.shift());
+            showarray(arreglo);
+        }
+        function unshift(){
+            (document.getElementById("porde").value=arreglo.unshift());
+            showarray(arreglo);
+        }
+        function reverse(){
+            arreglo.reverse();
+            document.getElementById("revers").value = "Invertido";
+            showarray(arreglo, "divArray")
+        }
+        function slice(){
+            if(arreglo.length > 0){
+                let nuevo = arreglo.slice(1); 
+                document.getElementById("enp").value = nuevo.join(", ");
+                showarray(nuevo, "divArray"); 
+            }
+        }
+        function sort(){
+            let temp;
+            for(let i=0; i<arreglo.length -1; i++){
+                for(let j=i+1; j<arreglo.length; j++){
+                    if(arreglo[i]>arreglo[j]){
+                        temp=arreglo[i];
+                        arreglo[i]=arreglo[j];
+                        arreglo[j]=temp;
+                    }
+                }
+            }
+            showarray(arreglo, "divArray"); 
+        }
+        function generar(){
+            arreglo=Array(parseInt(document.getElementById("cant").value));
+            for(let i=0; i<arreglo.length; i++){
+                arreglo[i]=Math.floor(Math.random()*parseInt(document.getElementById("max").value))+1;
+                showarray(arreglo, "divArray"); 
+            }
+        }
+        
+    </script>
+    <br><button onclick="console.log(Math.floor(Math.random()*10)+1)">Aleatorio</button>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .celda{
+            border: 1px solid rgb(255, 0, 0);
+            color: rgb(235, 7, 7);
+            min-width: 50px;
+            height: 50px;
+            display: inline-block;
+            text-align: center;
+            font-size: 25px;;
+        }
+    </style>
+</head>
+<input>
+    <label for="rows"> Filas </label><input type="number" id="rows"></input>
+    <label for="cols"> Columna </label><input type="number" id="cols"></input>
+    <label for="max"> Valor maximo </label><input type="number" id="max"></input>
+    <button onclick="generar()">Generar Matriz </button>
+    <div id="divArray" style="min-height: 80px; padding-top: 20px;"></div>
+    <script>
+        function generar(){
+            let rowa=parseInt(document.getElementById("rows").value);
+            let cols= parseInt(document.getElementById("cols").value);
+            let matriz=Array(rows);
+            for(let i=0; i<matriz.length; i++){
+                matriz[i]=Array(cols);
+                for(let j=0; j<matriz.length; j++){
+                    matriz[i][j]= Math.floor(Math.random()*parseInt(document.getElementById("max").value))+1;
+                }
+            }
+            let s="<table>"
+            for(let i=0; i<matriz.length; i++){
+                s+="<tr>"
+                for(let j=0; j<matriz.length; j++){
+                    s+='<td class="celda">'+matriz[i][j]+"<td>";
+                s+="</tr>";
+                }
+            }
+            s+="</table>";
+            document.getElementById("divArray").innerHTML=s;
+            
+        }
+    </script>
+    
+</body>
+</html>

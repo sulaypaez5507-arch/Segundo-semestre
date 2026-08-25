@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="cicloWhile()">while1</button>
+    <div id="divShow"></div>
+    
+    <script>
+        function cicloWhile(){
+            let i=100;
+            while(i>=1){
+                document.getElementById("divShow").innerHTML += i + "<br>";
+                i-=3;
+            }
+        }
+        </script>
+        <button onclick="cicloWhile2()">While2</button>
+        <script>
+            function cicloWhile2(){
+                let num=0;
+                while(num>=0){
+                    num=parent(prompt("Escribe un numero (Negativo para salir):"));
+
+                }
+            }
+        </script>
+        <button onclick="cicloDW()">Do while</button>
+        <script>
+            function cicloDW(){
+                let i=100;
+                do{
+                    document.getElementById("divShow").innerHTML+=i+ "<br>";
+                    i-=3;
+                } while(i>=3);
+            }            
+        </script>   
+        <button onclick="cicloF()">For</button>
+         <script>
+            function cicloF(){
+                let i;
+                for(i=100; i>=1; i-=3){
+                    document.getElementById("divShow").innerHTML+=i+ "<br>";
+                                        
+                }
+               
+            }        
+        </script>    
+</body>
+</html>

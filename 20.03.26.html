@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <script>
+    function Domicilio(calle, numero){
+      this.Calle=calle;
+      this.Numero=numero;
+    }
+
+    function Persona(nombre, altura, tel1, tel2, tel3, calle, numero){
+      this.Nombre=nombre;
+      this.Altura=altura;
+      this.Telefonos=[tel1, tel2, tel3];
+      this.Domicilio=new Domicilio(calle, numero);
+      this.Saludo=function(){
+        return "Hola, soy "+this.Nombre+", y vivo en "+this.Domicilio.Calle+" "+this.Domicilio.Numero;
+      };
+    }
+
+    let persona=new Persona("Rafa",1.8,"casa1", "oficina1", "celular1","madero","1");
+    let persona2=new Persona("Vala",1.2,"123456", "753951", "987654321","Siempre viva", "5 int 7");
+    // document.write("<h1>Persona 1</h1>Nombre: "+persona.Nombre+"<br>Altura: "+persona.Altura+"<br>Teléfono casa: "+persona.Telefonos[0]+"<br>Teléfono oficina: "+persona.Telefonos[1]+"<br>Teléfono celular: "+persona.Telefonos[2]+"<br>Domicilio: "+persona.Domicilio.Calle+" "+persona.Domicilio.Numero+"<hr>");
+    // document.write(persona.Saludo());
+    // document.write("<h1>Persona 2</h1>Nombre: "+persona2.Nombre+"<br>Altura: "+persona2.Altura+"<br>Teléfono casa: "+persona2.Telefonos[0]+"<br>Teléfono oficina: "+persona2.Telefonos[1]+"<br>Teléfono celular: "+persona2.Telefonos[2]+"<br>Domicilio: "+persona2.Domicilio.Calle+" "+persona2.Domicilio.Numero+"<hr>");
+    // document.write(persona2.Saludo());
+    let obj= new Object();
+    obj.Color="Azul";
+    obj.cambiarColor=function(nuevoColor){
+      this.Color=nuevoColor;
+    }
+    document.write("Antigua Color: "+obj.Color);
+    obj.cambiarColor("Negro");
+    document.write("<br>Nuevo Color: " + obj.Color);
+
+    let obj2= new Object({
+      Color:"Azul",
+      cambiarColor:function(nuevoColor){
+        this.Color=nuevoColor;
+      }
+    });
+    document.write("<br> Otro: "+obj2.Color);
+    obj2.cambiarColor("Blanco");
+    document.write("<br> Otro: "+obj2.Color);
+
+    let obj3= Object.create(obj);
+    document.write("<br>"+obj3. Color);
+    obj3.cambiarColor("Verde");
+    document.write("<br>"+obj3.Color);
+    
+  </script>
+</body>
+</html>

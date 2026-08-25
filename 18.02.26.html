@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Día de la semana</title>
+</head>
+<body>
+    <label for="numeroDia">Ingresa el número del día (1-7): </label> <input type="number" id="numeroDia"><br><br>
+    <button onclick="mostrarDia()">Mostrar día</button>
+    <h1 id="resultado"></h1>
+
+    <script>
+        function mostrarDia() {
+            let numero = parseInt(document.getElementById("numeroDia").value);
+            let mensaje= "";
+            switch(numero){
+                case 1: 
+                resultado.innerText="Lunes";
+                break;
+                case 2: 
+                resultado.innerText="Marte";
+                break;
+                case 3: 
+                resultado.innerText="Miercoles";
+                break;
+                case 4: 
+                resultado.innerText="Jueves";
+                break;
+                case 5: 
+                resultado.innerText="Viernes";
+                break;
+                case 6: 
+                resultado.innerText="Sabado";
+                break;
+                case 7: 
+                resultado.innerText="Domingo";
+                break;
+                default:
+                    resultado.innerText="Numero no valido";
+            }
+            if(numero>=1 && numero<=5){
+                resultado.innerText=mensaje+"Entre semana";
+            }else {
+                resultado.innerText=mensaje+"Fin de semana";
+            }
+            
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <script>
+    // Declaración de un objeto (objeto literal)
+    let persona={
+      nombre:'Rafael',
+      altura: 1.8,
+      // Arreglo dentro del objeto
+      telefonos:["123456789","987654321","0000000000"],
+      // Objeto dentro de otro objeto (espacio de nombre secundario)
+      domicilio:{
+        calle:"San Miguel",
+        numero:"123"
+      },
+      // método del objeto
+      saludo:function(){
+        // "this" hace referencia al objeto persona
+        return "Hola, soy " + this.nombre + " y vivo en " + this.domicilio.calle + " " + this.domicilio.numero;
+        }
+    }
+    // Carga los datos del objeto a los inputs (usando notación de punto)
+    function cargarObjeto(){
+        document.getElementById("nom").value=persona.nombre;
+        document.getElementById("alt").value=persona.altura;
+        // obtiene teléfono según el índice seleccionado
+        document.getElementById("showTel").value=persona.telefonos[parseInt(document.getElementById("tels").value)];
+        document.getElementById("calleInput").value=persona.domicilio.calle;
+        document.getElementById("NumeroInput").value=persona.domicilio.numero;
+    }
+    // Igual que el anterior pero usando notación de corchetes
+    function cargarCorchete(){
+        document.getElementById("nom").value=persona['nombre'];
+        document.getElementById("alt").value=persona['altura'];
+        document.getElementById("showTel").value=persona['telefonos'][parseInt(document.getElementById("tels").value)];
+        document.getElementById("calleInput").value=persona['domicilio']['calle'];
+        document.getElementById("NumeroInput").value=persona['domicilio']['numero'];
+    }
+    // Guarda los datos modificados en el objeto (notación de punto)
+    function grabarObjeto(){
+        persona.nombre=document.getElementById("nom").value;
+        //// convierte a número decimal
+        persona.altura=parseFloat(document.getElementById("alt").value);
+        persona.telefonos[parseInt(document.getElementById("tels").value)]=document.
+        getElementById("showTel").value;
+        persona.domicilio.calle=document.getElementById("calleInput").value;
+        persona.domicilio.numero=document.getElementById("NumeroInput").value;
+    }
+    // Guarda datos usando notación de corchetes
+    function grabarObjetoCorchete(){
+        persona['nombre']=document.getElementById("nom").value;
+        persona['altura']=parseFloat(document.getElementById("alt").value);
+        persona['telefonos'][parseInt(document.getElementById("tels").value)]=document.
+        getElementById("showTel").value;
+        persona['domicilio']['calle']=document.getElementById("calleInput").value;
+        persona['domicilio']['numero']=parseInt(document.getElementById("NumeroInput").value);
+    }
+    // Muestra el teléfono seleccionado
+    function mostrarTelefono(){
+        let index = parseInt(document.getElementById("tels").value);
+        document.getElementById("showTel").value = persona.telefonos[index];
+    }
+    // Agrega un nuevo atributo dinámicamente (con corchetes)
+    function addAtt(){
+        persona[document.getElementById("nAtributo").value]=document.getElementById("vAtributo").value;
+    }
+    // Lee un atributo dinámico
+    function readAtt(){
+        document.getElementById("vAtributo").value=persona[document.getElementById("nAtributo").value];
+    }
+  </script>
+  <!--Inputs para manipular el objeto-->
+  <label for="nom">Nombre: </label><input type="text" id="nom"><br>
+  <label for="alt">Altura: </label><input type="number" id="alt" step="any">
+  <!-- selector de teléfonos -->
+  <label for="tels">Teléfonos: </label>
+  <select id="tels" onchange="mostrarTelefono()">
+    <option value="0">Casa</option><option value="1">Celular</option><option value="2">Oficina</option>
+  </select> <input type="text" id="showTel"><br>
+  <!-- datos del domicilio -->
+  <label for="calleInput">CALLE </label>
+  <input type="text" id="calleInput">
+  <label for="NumeroInput">NUMERO </label>
+  <input type="text" id="NumeroInput">
+  <!-- aquí se mostrará el saludo -->
+  <h1 id="Saludo"></h1>
+  <button onclick="cargarObjeto()">Cargar</button> 
+  <button onclick="grabarObjeto()">Grabar</button> 
+  <button onclick="document.getElementById('Saludo').innerText=persona.saludo()">saludo</button>
+  <!-- botones -->
+  <button onclick="cargarCorchete()">Cargar con corchetes</button>
+  <button onclick="grabarObjetoCorchete()">Grabar con corchetes</button><br>
+  <!-- atributos dinámicos -->
+  <label for="nAtributo">Nombre del atributo:</label><input type="text" id="nAtributo">
+  <label for="vAtributo">Valor del atributo:</label><input type="text" id="vAtributo"> 
+  <button onclick="addAtt()">Agregar atributo</button> <button onclick="readAtt()">Leer atributo</button>
+</body>
+</html>

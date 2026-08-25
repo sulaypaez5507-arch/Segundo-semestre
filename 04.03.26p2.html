@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arreglos JS</title>
+
+<style>
+    .celda{
+        border: 1px solid rgb(255, 0, 0);
+        color: rgb(235, 7, 7);
+        min-width: 50px;
+        height: 50px;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 25px;
+        margin: 2px;
+    }
+</style>
+</head>
+
+<body>
+
+<label style="color:red;">Numero: </label>
+<input type="text" id="entrada" style="background-color: rgb(224, 34, 34);">
+<button onclick="push()">Push</button>
+
+<div id="divArray"></div>
+<br><br>
+
+<label style="color: rgb(218, 103, 9);">Pop: </label>
+<input type="text" id="salida" readonly style="background-color: rgb(218, 103, 9);">
+<button onclick="pop()">Pop</button>
+<br><br>
+
+<label style="color: rgb(241, 219, 18);">Shift: </label>
+<input type="text" id="inicio" readonly style="background-color: rgb(241, 219, 18);">
+<button onclick="shift()">Shift</button>
+<br><br>
+
+<label style="color: greenyellow;">Unshift: </label>
+<input type="text" id="porde" readonly style="background-color: greenyellow;">
+<button onclick="unshift()">Unshift</button>
+<br><br>
+
+<label style="color: blue;">Reverse: </label>
+<input type="text" id="revers" readonly style="background-color: blue;">
+<button onclick="reverseArray()">Reverse</button>
+<br><br>
+
+<label style="color: rgb(188, 24, 253);">Slice (desde 1): </label>
+<input type="text" id="enp" readonly style="background-color: rgb(188, 24, 253);">
+<button onclick="sliceArray()">Slice</button>
+
+<script>
+
+let arreglo = [];
+
+function showarray(arregloMostrar, div){
+    let contenedor = document.getElementById(div);
+    contenedor.innerHTML = "";
+    let s = "";
+
+    for(let i = 0; i < arregloMostrar.length; i++){
+        s += '<div class="celda">' + arregloMostrar[i] + '</div>';
+    }
+
+    contenedor.innerHTML = s;
+}
+
+function push(){
+    let valor = document.getElementById("entrada").value;
+    if(valor !== ""){
+        arreglo.push(valor);
+        document.getElementById("entrada").value = "";
+        showarray(arreglo, "divArray");
+    }
+}
+
+function pop(){
+    if(arreglo.length > 0){
+        document.getElementById("salida").value = arreglo.pop();
+        showarray(arreglo, "divArray");
+    }
+}
+
+function shift(){
+    if(arreglo.length > 0){
+        document.getElementById("inicio").value = arreglo.shift();
+        showarray(arreglo, "divArray");
+    }
+}
+
+function unshift(){
+    let valor = document.getElementById("entrada").value;
+    if(valor !== ""){
+        arreglo.unshift(valor);
+        document.getElementById("porde").value = "Agregado al inicio";
+        document.getElementById("entrada").value = "";
+        showarray(arreglo, "divArray");
+    }
+}
+
+function reverseArray(){
+    arreglo.reverse();
+    document.getElementById("revers").value = "Invertido";
+    showarray(arreglo, "divArray");
+}
+
+function sliceArray(){
+    if(arreglo.length > 0){
+        let nuevo = arreglo.slice(1); // desde índice 1
+        document.getElementById("enp").value = nuevo.join(", ");
+        showarray(nuevo, "divArray"); // muestra la copia
+    }
+}
+
+</script>
+
+</body>
+</html>

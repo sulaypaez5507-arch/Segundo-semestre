@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function crearDomicilio(calle, numero){
+            let obj= {};
+            obj.Calle=calle;
+            obj.Numero=numero;
+            return obj;            
+        }       
+        function crearPersona(nombre, altura, tel1, tel2, tel3, calle, numero){
+            let obj={};
+            obj.Nombre=nombre;
+            obj.Altura=altura;
+            obj.Tel=[tel1, tel2, tel3];
+            obj.domicilio=crearDomicilio(calle, numero);
+            obj.Saludo=function(){
+            return "Hola , soy "+obj.nombre+"y vivo en"+obj.domicilio.Calle+" "+obj.domicilio.Numero;
+        };
+        return obj;
+        }
+    let persona=crearPersona("Rafa", 1.8, "casa1", "oficina1", "celular1", "madero", "1"); 
+    let persona2=crearPersona("Vale", 1.2, "123456", "73951", "3122429855", "san angel", "170"); 
+    document.write("<h1>Persona 1 </h1>Nombre: "+persona.Nombre+"<br>Altura: "+persona.Altura+ "<br>Telefono casa: "+persona.Tel[0]+ "<br>Telefono oficina: "+persona.Tel[1]+  "<br>Telefono celular: "+persona.Tel[2] +"<br>Telefono domicilio: "+persona.domicilio.Calle+  " <hr>");
+    document.write("<h1>Persona 2 </h1>Nombre: "+persona2.Nombre+"<br>Altura: "+persona2.Altura+"<br>Telefono casa: "+persona2.Tel[0]+ "<br>Telefono oficina: "+persona2.Tel[1]+  "<br>Telefono celular: "+persona2.Tel[2] +"<br>Telefono domicilio: "+persona2.domicilio.Calle+ " <hr>");
+
+    </script>
+</body>
+</html>
